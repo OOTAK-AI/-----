@@ -7,12 +7,20 @@
     <meta name="keywords" content="フランジ,ボルト,JIS,API,配管,機械">
     <meta name="robots" content="index, follow">
     <title>フランジサイズ特定・ボルト推奨アプリ</title>
-    
-    <!-- AdSense準備用（後で有効化） -->
-   
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2961402418123533" crossorigin="anonymous"></script>
-    
+
     <style>
+        :root {
+            --color-primary: #4299e1;
+            --color-primary-dark: #3182ce;
+            --color-text: #4a5568;
+            --color-text-dark: #2d3748;
+            --color-border: #e2e8f0;
+            --color-success: #48bb78;
+            --color-success-dark: #38a169;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -38,7 +46,7 @@
 
         h1 {
             text-align: center;
-            color: #4a5568;
+            color: var(--color-text);
             margin-bottom: 30px;
             font-size: 28px;
             font-weight: 700;
@@ -49,12 +57,12 @@
             padding: 20px;
             background: #f8f9fa;
             border-radius: 15px;
-            border-left: 5px solid #4299e1;
+            border-left: 5px solid var(--color-primary);
         }
 
         .section h3 {
             margin-bottom: 15px;
-            color: #2d3748;
+            color: var(--color-text-dark);
             font-size: 20px;
             display: flex;
             align-items: center;
@@ -75,14 +83,14 @@
             display: block;
             margin-bottom: 8px;
             font-weight: 600;
-            color: #4a5568;
+            color: var(--color-text);
             font-size: 16px;
         }
 
         input[type="number"], select {
             width: 100%;
             padding: 15px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid var(--color-border);
             border-radius: 10px;
             font-size: 18px;
             transition: all 0.3s ease;
@@ -90,12 +98,12 @@
 
         input[type="number"]:focus, select:focus {
             outline: none;
-            border-color: #4299e1;
+            border-color: var(--color-primary);
             box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
         }
 
         .btn {
-            background: linear-gradient(135deg, #4299e1, #3182ce);
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
             color: white;
             border: none;
             padding: 18px 40px;
@@ -126,7 +134,7 @@
 
         .result-card {
             background: white;
-            border: 2px solid #e2e8f0;
+            border: 2px solid var(--color-border);
             border-radius: 15px;
             padding: 20px;
             margin-bottom: 20px;
@@ -142,7 +150,7 @@
             left: 0;
             width: 5px;
             height: 100%;
-            background: linear-gradient(135deg, #48bb78, #38a169);
+            background: linear-gradient(135deg, var(--color-success), var(--color-success-dark));
         }
 
         .rank-badge {
@@ -168,12 +176,12 @@
         .flange-title {
             font-size: 20px;
             font-weight: 700;
-            color: #2d3748;
+            color: var(--color-text-dark);
             margin-bottom: 10px;
         }
 
         .flange-details {
-            color: #4a5568;
+            color: var(--color-text);
             font-size: 16px;
             margin-bottom: 15px;
         }
@@ -189,11 +197,11 @@
             background: #f7fafc;
             padding: 15px;
             border-radius: 10px;
-            border: 1px solid #e2e8f0;
+            border: 1px solid var(--color-border);
         }
 
         .bolt-type h4 {
-            color: #2d3748;
+            color: var(--color-text-dark);
             margin-bottom: 10px;
             font-size: 16px;
         }
@@ -218,7 +226,7 @@
         }
 
         .home-btn {
-            background: linear-gradient(135deg, #48bb78, #38a169);
+            background: linear-gradient(135deg, var(--color-success), var(--color-success-dark));
             margin-top: 30px;
         }
 
@@ -226,28 +234,11 @@
             box-shadow: 0 10px 25px rgba(72, 187, 120, 0.4);
         }
 
-        /* AdSense準備エリア（コメントアウト） */
-        /*
-        .ad-container {
-            margin: 20px 0;
-            text-align: center;
-            min-height: 90px;
-            background: #f8f9fa;
-            border: 1px dashed #dee2e6;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #6c757d;
-            font-size: 14px;
-        }
-        */
-
         @media (max-width: 1024px) and (min-width: 769px) {
             .input-grid {
                 gap: 15px;
             }
-            
+
             .container {
                 padding: 25px;
             }
@@ -308,7 +299,7 @@
                 </div>
             </div>
 
-            <button class="btn" onclick="identifyFlange()">
+            <button class="btn" id="searchBtn">
                 🔍 フランジを特定してボルトを推奨
             </button>
         </div>
@@ -320,28 +311,23 @@
                 <div id="resultsContainer"></div>
             </div>
 
-            <button class="btn home-btn" onclick="goHome()">
+            <button class="btn home-btn" id="homeBtn">
                 🏠 新しい測定を開始
             </button>
         </div>
     </div>
 
-    <!-- AdSense準備エリア（コメントアウト） -->
-    <!-- 
-    <div class="ad-container">
-        <ins class="adsbygoogle"
-             style="display:block"
-             data-ad-client="ca-pub-2961402411268539"
-             data-ad-slot="xxxxxxxxxx"
-             data-ad-format="auto"
-             data-full-width-responsive="true"></ins>
-        <script>
-             (adsbygoogle = window.adsbygoogle || []).push({});
-        </script>
-    </div>
-    -->
-
     <script>
+        // 設定定数
+        const CONFIG = {
+            ACCURACY_THRESHOLD: 60,
+            MAX_RESULTS: 4,
+            THREAD_PROTRUSION_TURNS: 2.5,
+            ROUNDING_UNIT: 5,
+            GASKET_THICKNESS: { RF: 3, FF: 2 },
+            WEIGHT: { DIAMETER: 40, BOLT_HOLES: 30, THICKNESS: 20, PCD: 10 }
+        };
+
         // フランジデータベース
         const flangeDatabase = [
             // JIS 5K フランジ
@@ -432,76 +418,73 @@
             let score = 0;
             let maxScore = 0;
 
-            // 外径の適合度 (重要度: 40%)
             const diameterDiff = Math.abs(inputValues.outerDiameter - flange.outerDiameter) / flange.outerDiameter;
-            const diameterScore = Math.max(0, 40 - (diameterDiff * 200));
+            const diameterScore = Math.max(0, CONFIG.WEIGHT.DIAMETER - (diameterDiff * 200));
             score += diameterScore;
-            maxScore += 40;
+            maxScore += CONFIG.WEIGHT.DIAMETER;
 
-            // ボルト穴数の適合度 (重要度: 30%)
             if (inputValues.boltHoles === flange.boltHoles) {
-                score += 30;
+                score += CONFIG.WEIGHT.BOLT_HOLES;
             }
-            maxScore += 30;
+            maxScore += CONFIG.WEIGHT.BOLT_HOLES;
 
-            // 厚みの適合度 (重要度: 20%)
             const thicknessDiff = Math.abs(inputValues.thickness - flange.thickness) / flange.thickness;
-            const thicknessScore = Math.max(0, 20 - (thicknessDiff * 100));
+            const thicknessScore = Math.max(0, CONFIG.WEIGHT.THICKNESS - (thicknessDiff * 100));
             score += thicknessScore;
-            maxScore += 20;
+            maxScore += CONFIG.WEIGHT.THICKNESS;
 
-            // PCDの適合度 (重要度: 10%) - PCD入力がある場合のみ
             if (inputValues.pcd && flange.pcd) {
                 const pcdDiff = Math.abs(inputValues.pcd - flange.pcd) / flange.pcd;
-                const pcdScore = Math.max(0, 10 - (pcdDiff * 50));
+                const pcdScore = Math.max(0, CONFIG.WEIGHT.PCD - (pcdDiff * 50));
                 score += pcdScore;
-                maxScore += 10;
+                maxScore += CONFIG.WEIGHT.PCD;
             } else {
-                maxScore += 10; // PCD未入力でも最大スコアは追加
+                maxScore += CONFIG.WEIGHT.PCD;
             }
 
             return Math.round((score / maxScore) * 100);
         }
 
         function calculateBoltLength(flange, gasketType) {
-            const gasketThickness = gasketType === 'RF' ? 3 : 2; // RF: 3mm, FF: 2mm
-            const threadProtrusion = flange.boltPitch * 2.5; // ねじ出代 2.5山
+            const gasketThickness = CONFIG.GASKET_THICKNESS[gasketType];
+            const threadProtrusion = flange.boltPitch * CONFIG.THREAD_PROTRUSION_TURNS;
 
-            // マシンボルト首下長さ = フランジ厚み×2 + ガスケット厚み + ナット厚み + ねじ出代2.5山
             const machineBoltLength = flange.thickness * 2 + gasketThickness + flange.nutThickness + threadProtrusion;
-
-            // スタッドボルト全長 = フランジ厚み×2 + ガスケット厚み + ナット厚み×2 + ねじ出代5山(両端)
             const studBoltLength = flange.thickness * 2 + gasketThickness + (flange.nutThickness * 2) + (threadProtrusion * 2);
 
-            // 5mm単位で切り上げ
             return {
-                machine: Math.ceil(machineBoltLength / 5) * 5,
-                stud: Math.ceil(studBoltLength / 5) * 5
+                machine: Math.ceil(machineBoltLength / CONFIG.ROUNDING_UNIT) * CONFIG.ROUNDING_UNIT,
+                stud: Math.ceil(studBoltLength / CONFIG.ROUNDING_UNIT) * CONFIG.ROUNDING_UNIT
             };
         }
 
         function identifyFlange() {
-            const inputValues = {
-                outerDiameter: parseFloat(document.getElementById('outerDiameter').value),
-                boltHoles: parseInt(document.getElementById('boltHoles').value),
-                thickness: parseFloat(document.getElementById('thickness').value),
-                pcd: parseFloat(document.getElementById('pcd').value) || null
-            };
+            const outerDiameter = parseFloat(document.getElementById('outerDiameter').value);
+            const boltHoles = parseInt(document.getElementById('boltHoles').value, 10);
+            const thickness = parseFloat(document.getElementById('thickness').value);
+            const pcdRaw = document.getElementById('pcd').value;
+            const pcd = pcdRaw ? parseFloat(pcdRaw) : null;
 
-            // 入力値検証
-            if (!inputValues.outerDiameter || !inputValues.boltHoles || !inputValues.thickness) {
-                alert('必要な測定値を全て入力してください。');
+            if (isNaN(outerDiameter) || isNaN(boltHoles) || isNaN(thickness) ||
+                outerDiameter <= 0 || boltHoles <= 0 || thickness <= 0) {
+                alert('必要な測定値を正の数値で入力してください。');
                 return;
             }
 
-            // 全フランジに対して適合度を計算
+            if (pcd !== null && (isNaN(pcd) || pcd <= 0)) {
+                alert('PCDは正の数値で入力してください。');
+                return;
+            }
+
+            const inputValues = { outerDiameter, boltHoles, thickness, pcd };
+
             const results = flangeDatabase.map(flange => ({
                 ...flange,
                 accuracy: calculateAccuracy(inputValues, flange)
             }))
-            .filter(flange => flange.accuracy >= 60) // 60%以上の適合度のみ
+            .filter(flange => flange.accuracy >= CONFIG.ACCURACY_THRESHOLD)
             .sort((a, b) => b.accuracy - a.accuracy)
-            .slice(0, 4); // 上位4位まで
+            .slice(0, CONFIG.MAX_RESULTS);
 
             if (results.length === 0) {
                 alert('適合するフランジが見つかりませんでした。測定値を確認してください。');
@@ -515,10 +498,9 @@
             const resultsContainer = document.getElementById('resultsContainer');
             const gasketInfo = document.getElementById('gasketInfo');
 
-            // ガスケット情報を表示
             gasketInfo.innerHTML = `
                 <strong>📋 ガスケット形状別ボルト長さ</strong><br>
-                <small>RF (レイズドフェース): ガスケット厚み 3mm / FF (フラットフェース): ガスケット厚み 2mm</small>
+                <small>RF (レイズドフェース): ガスケット厚み ${CONFIG.GASKET_THICKNESS.RF}mm / FF (フラットフェース): ガスケット厚み ${CONFIG.GASKET_THICKNESS.FF}mm</small>
             `;
 
             resultsContainer.innerHTML = '';
@@ -543,7 +525,7 @@
                             ${flange.standard} ${flange.pressure} ${flange.size}
                         </div>
                         <div class="flange-details">
-                            📏 外径: ${flange.outerDiameter}mm | 
+                            📏 外径: ${flange.outerDiameter}mm |
                             🔩 ボルト: ${flange.boltSize} × ${flange.boltHoles}本 |
                             📐 厚み: ${flange.thickness}mm
                             ${flange.pcd ? ` | ⭕ PCD: ${flange.pcd}mm` : ''}
@@ -555,14 +537,14 @@
                             <h4>🔧 マシンボルト (首下寸法)</h4>
                             <div><strong>RF用:</strong> ${boltLengths.RF.machine}mm</div>
                             <div><strong>FF用:</strong> ${boltLengths.FF.machine}mm</div>
-                            <div><small>ねじ出代: ${(flange.boltPitch * 2.5).toFixed(1)}mm</small></div>
+                            <div><small>ねじ出代: ${(flange.boltPitch * CONFIG.THREAD_PROTRUSION_TURNS).toFixed(1)}mm</small></div>
                         </div>
 
                         <div class="bolt-type">
                             <h4>🔩 スタッドボルト (全長)</h4>
                             <div><strong>RF用:</strong> ${boltLengths.RF.stud}mm</div>
                             <div><strong>FF用:</strong> ${boltLengths.FF.stud}mm</div>
-                            <div><small>両端出代: ${(flange.boltPitch * 5).toFixed(1)}mm</small></div>
+                            <div><small>両端出代: ${(flange.boltPitch * CONFIG.THREAD_PROTRUSION_TURNS * 2).toFixed(1)}mm</small></div>
                         </div>
                     </div>
                 `;
@@ -575,16 +557,17 @@
         }
 
         function goHome() {
-            // 入力値をクリア
             document.getElementById('outerDiameter').value = '';
             document.getElementById('boltHoles').value = '';
             document.getElementById('thickness').value = '';
             document.getElementById('pcd').value = '';
 
-            // 画面を切り替え
             document.getElementById('results').style.display = 'none';
             document.getElementById('inputSection').style.display = 'block';
         }
+
+        document.getElementById('searchBtn').addEventListener('click', identifyFlange);
+        document.getElementById('homeBtn').addEventListener('click', goHome);
     </script>
 
 </body>
